@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cổ phiếu 10.000 đồng có thực sự rẻ hơn cổ phiếu 100.000 đồng? | Kimsight Stock Lab 01</title><link rel="canonical" href="https://kimyen2311.github.io/stock-lab-01-may-tinh-pe.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="article"><meta property="og:title" content="Cổ phiếu 10.000 đồng có thực sự rẻ hơn cổ phiếu 100.000 đồng?"><meta property="og:description" content="Dùng cùng một triệu đồng để so sánh hai cổ phiếu. Thử máy tính P/E, thay EPS và xem khoản lãi bất thường có thể đảo ngược kết quả ra sao."><meta property="og:url" content="https://kimyen2311.github.io/stock-lab-01-may-tinh-pe.html"><meta property="og:image" content="https://kimyen2311.github.io/share-stocklab01.jpg"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Kimsight">
+<meta name="description" content="Dùng cùng một triệu đồng để so sánh hai cổ phiếu. Thử máy tính P/E, thay EPS và xem khoản lãi bất thường có thể đảo ngược kết quả ra sao.">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;color:#102c43;background:#faf8f1;font:18px/1.74 Georgia,'Times New Roman',serif;--ink:#102c43;--gold:#f3cc84;--line:#ddd9cc;--green:#16655c}
+a{color:inherit;text-underline-offset:4px}button,input,.ui,nav,small,figcaption,footer,.lab,.options,summary{font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}button,a.btn{cursor:pointer;border:1px solid #c9c6bb;border-radius:10px;background:transparent;color:inherit;font-weight:600;padding:12px 16px;text-decoration:none;display:inline-block}button:hover,a.btn:hover{box-shadow:0 0 0 2px #ba9149}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b98735;outline-offset:3px}
+.wrap{width:min(1120px,90%);margin:auto}header,footer{background:#0b243a;color:#fff9e9}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #ffffff2e}nav a{text-decoration:none}nav .brand{font:bold 24px Georgia;letter-spacing:2px}nav span,.gold,header em{color:var(--gold)}nav .btn{color:var(--gold);border-color:#e8ca8866;padding:9px 16px;border-radius:30px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;padding:64px 0 53px}.tag{font:700 12px/1.6 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#835b20}.hero .tag,footer .tag{color:var(--gold)}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(38px,4.15vw,61px);line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:21px 0 28px}em{font-weight:400}h1 em{white-space:nowrap}.hero .ui{color:#ccdae3;font-size:14px}.hero svg{width:100%;display:block}figcaption{text-align:center;color:#bacbd5;font-size:13px}
+article{width:min(710px,89%);margin:auto;padding:54px 0 0}article p{margin:15px 0}h2{font:normal clamp(29px,3.3vw,40px)/1.2 Georgia,serif;letter-spacing:-.025em;margin:12px 0 20px}h3{font-size:22px;line-height:1.3}article section{margin-bottom:52px}.lead{font-size:23px;line-height:1.55}.options{display:flex;gap:9px;flex-wrap:wrap}.options button{flex:auto}.options button[aria-pressed=true],.solid{background:var(--ink);border-color:var(--ink);color:white}#reply{margin-top:14px;color:var(--green);font-weight:600}.ledger{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:24px 0 10px;padding:5px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:12px 6px}td:first-child,th:first-child{text-align:left}tr+tr{border-top:1px solid var(--line)}tr:last-child{font-weight:bold;color:#145e56;background:#e7f1ea}small{display:block;font-size:13px;color:#506075}.formula{border-left:3px solid #bf903f;margin-top:24px;padding:5px 0 5px 20px;font-size:21px}.lab{width:min(940px,94%);margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 52px #102c430a;padding:clamp(18px,4vw,44px)}.lab h2{margin:8px 0}.lab p{margin:7px 0 18px}.presets{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.presets button{font-size:13px;padding:9px 13px;border-radius:30px}.presets button[aria-pressed=true]{background:#eff5f3;border-color:var(--green);color:var(--green)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stock{min-width:0;background:#f5f5f0;border-radius:14px;padding:20px}.stock b{font-size:16px}.stock:nth-child(2){background:#edf4f2}.stock label{display:block;margin:14px 0 5px;font-size:14px}.stock input{min-width:0;width:100%;border:1px solid #bcc8ca;border-radius:7px;padding:11px;color:#0a2237;font-size:17px;font-weight:600;background:#fff}.stock output{display:block;font:normal 35px Georgia;margin:17px 0 12px;overflow-wrap:anywhere}.track{height:9px;background:#0d304216;border-radius:10px;overflow:hidden}.track div{background:#ad7c2d;border-radius:10px;height:100%;transition:width .35s}.stock:nth-child(2) .track div{background:var(--green)}.insight{background:var(--ink);color:white;border-radius:12px;margin:16px 0;padding:18px 22px}.insight b{color:var(--gold);font-size:17px}.insight p{margin:5px 0 0}.lab details{border-top:1px solid var(--line);padding:18px 0 0;margin:18px 0}summary{cursor:pointer;font-weight:600}.lab details p{margin:12px 0}.lab .flex{margin-top:20px}button:disabled{opacity:.55;cursor:default}.question{padding:20px 24px;background:#f0e8d5;border-radius:12px;margin:22px 0}blockquote{font-size:25px;margin:25px 0;color:var(--green);line-height:1.45}ol{padding-left:23px}li{margin-bottom:12px}li::marker{color:#916222;font-weight:bold}aside{border-top:1px solid var(--line);padding:22px 0 42px;color:#465668}aside p{font-size:14px}footer{padding:42px 0}footer p{color:#d4e0e7;margin:12px 0 20px;max-width:600px}footer a.btn{background:var(--gold);color:var(--ink);border:0}footer h2{margin-bottom:10px}footer .links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:35px 0 28px;gap:12px}.hero figure{width:min(100%,400px);margin:auto}h1{font-size:clamp(32px,8.8vw,44px);margin:14px 0 16px}.hero svg{max-height:237px}nav .brand{font-size:18px}nav .btn{font-size:13px;padding:9px 10px}nav{padding:15px 0}.lead{font-size:21px}article{padding-top:36px}.pair{gap:9px}.stock{padding:12px}.stock label{font-size:13px}.stock input{font-size:16px;padding:9px 5px}.stock output{font-size:24px}.lab{padding:18px 12px}.ledger{font-size:13px}td,th{padding:11px 3px}td:first-child{width:43%}.lab .flex button{width:100%}.insight{padding:15px}.tag{letter-spacing:1.6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{nav,footer,button,.presets{display:none!important}header,.insight{background:white;color:#10243c}.hero{display:block;padding:0}.hero figure{display:none}header em,.hero .tag,.insight b,.hero .ui{color:inherit}.lab,.ledger{break-inside:avoid;box-shadow:none}}
+.takeaway{background:#102c43;color:#fffaf0;border-radius:16px;padding:clamp(21px,5vw,36px);margin:34px 0 24px;break-inside:avoid}
+.takeaway .tag{color:#f3cc84}.takeaway h2{font-size:clamp(26px,4vw,34px);margin:10px 0 16px}.takeaway p{font-size:18px;line-height:1.6;margin:12px 0}.takeaway strong{color:#f3cc84}.takeaway blockquote{border-top:1px solid #ffffff45;padding-top:18px;margin:20px 0 0;color:#fffaf0;font-size:clamp(21px,3vw,25px);line-height:1.4}
+@media print{.takeaway{background:white;border:1px solid}.takeaway,.takeaway .tag,.takeaway strong,.takeaway blockquote{color:#102c43}}
+#ky-account{background:#f3cc84;color:#102c43;border-radius:25px;font-size:14px;padding:9px 15px}nav .btn{margin-left:auto}@media(max-width:620px){nav .btn{order:3;width:100%;text-align:center}#ky-account{font-size:13px;padding:9px 12px}}</style></head><body>
+<header><div class="wrap"><nav><a class="brand" href="https://kimyen2311.github.io/">KIMSIGHT<span>.</span></a><a class="btn" href="#may-tinh">Dùng máy tính P/E ↓</a><button id="ky-account" type="button" aria-haspopup="dialog">Mở tài khoản<span aria-hidden="true"> ↗</span></button></nav>
+<div class="hero"><div><div class="tag">Stock Lab &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Định giá</div>
+<h1>Cổ phiếu <em>10.000 đồng</em> có thực sự rẻ hơn cổ phiếu <em>100.000 đồng?</em></h1>
+<div class="ui">Kim Yến &nbsp; • &nbsp; 4 phút đọc &nbsp; • &nbsp; Có bài thực hành</div></div>
+<figure><svg viewBox="0 0 480 314" role="img" aria-label="Với một triệu đồng, mua được 100 cổ phiếu A hoặc 10 cổ phiếu B. Mỗi ô đại diện cho một cổ phiếu.">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="12" rx="2" fill="#f3ca80"/></pattern><pattern id="teal" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="12" rx="2" fill="#83d0be"/></pattern></defs>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f7f1e1"><text x="240" y="24" font-size="14" letter-spacing="2">CÙNG 1.000.000 ĐỒNG</text>
+<path d="M31 48H449M240 70V265M31 246H449" stroke="#ffffff38" stroke-dasharray="3 5"/>
+<g transform="translate(40 70)"><rect width="160" height="160" fill="url(#dots)"/></g>
+<g transform="translate(280 70)"><rect width="160" height="160" fill="url(#teal)" opacity=".08"/><rect y="144" width="160" height="16" fill="url(#teal)"/></g>
+<g font-family="Georgia,serif" font-size="29"><text x="120" y="281" fill="#f3ca80">100 cổ phiếu A</text><text x="360" y="281" fill="#83d0be">10 cổ phiếu B</text></g></g></svg><figcaption>Mỗi ô màu là một cổ phiếu. Ví dụ giả định.</figcaption></figure></div></div></header>
+<main><article><section>
+<p class="lead">Nếu có một triệu đồng, bạn có thể mua 100 cổ phiếu A hoặc 10 cổ phiếu B. Nhìn vào số lượng, tôi cũng thấy 100 cổ phiếu có vẻ “được nhiều hơn”.</p>
+<p>Nhưng nếu hai doanh nghiệp cùng báo lãi, số cổ phiếu nào sẽ đại diện cho phần lợi nhuận lớn hơn?</p>
+<h3>Bạn đã đủ dữ liệu để chọn chưa?</h3>
+<p class="ui">Chọn một đáp án để kiểm tra lập luận của bạn.</p>
+<div class="options" role="group" aria-label="Cổ phiếu nào rẻ hơn theo P/E?"><button>A rẻ hơn</button><button>B rẻ hơn</button><button>Chưa đủ dữ liệu</button></div>
+<div id="reply" class="ui" role="status"></div></section>
+<section><div class="tag">01 &nbsp; / &nbsp; Đổi cách so sánh</div><h2>Một triệu đồng mua được bao nhiêu lợi nhuận?</h2>
+<p>Giả sử A và B cùng ngành. Trong 12 tháng qua, mỗi cổ phiếu A có lãi 500 đồng, còn mỗi cổ phiếu B có lãi 10.000 đồng. Đó là <strong>EPS</strong>, tức lãi trên mỗi cổ phiếu.</p>
+<div class="ledger ui"><table aria-label="Hai cách dùng một triệu đồng"><thead><tr><th scope="col">Cùng số vốn</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr><td>Giá mỗi cổ phiếu</td><td>10.000 đ</td><td>100.000 đ</td></tr>
+<tr><td>Số cổ phiếu mua được</td><td>100</td><td>10</td></tr>
+<tr><td>EPS 12 tháng</td><td>500 đ</td><td>10.000 đ</td></tr>
+<tr><td>Lợi nhuận tương ứng</td><td>50.000 đ</td><td>100.000 đ</td></tr></tbody></table></div>
+<small>Giả định mua đúng số lượng trên, bỏ qua phí, thuế và quy định về lô giao dịch. Lợi nhuận tương ứng bằng số cổ phiếu nhân EPS. Doanh nghiệp có thể giữ lại lợi nhuận, nên đây không phải số cổ tức bạn sẽ nhận.</small>
+<p>Chỉ với 10 cổ phiếu B, phần lợi nhuận tương ứng đã gấp đôi 100 cổ phiếu A. Ta có thể nhìn cùng phép so sánh ấy từ chiều ngược lại.</p>
+<div class="formula"><strong>P/E = Giá một cổ phiếu ÷ EPS</strong><br><small>Trong bài này, tôi dùng EPS của 12 tháng đã qua.</small></div>
+<p>Với A, tôi trả <strong>20 đồng</strong> cho mỗi đồng lợi nhuận. Với B, tôi trả <strong>10 đồng</strong>. Vậy B có giá cao gấp 10 lần trên bảng điện, nhưng P/E chỉ bằng một nửa A.</p>
+<p>Đến đây, có một thông tin khiến tôi muốn tính lại.</p></section></article>
+<section class="lab" id="may-tinh" aria-labelledby="labtitle"><div class="tag">02 &nbsp; / &nbsp; Phòng thực hành</div><h2 id="labtitle">Máy tính P/E</h2>
+<p>Thử thay EPS của B từ 10.000 xuống 4.000 đồng. Hoặc nhập giá và EPS của hai cổ phiếu bạn đang theo dõi.</p>
+<div class="presets" role="group" aria-label="Chọn kịch bản"><button aria-pressed="true">Ví dụ ban đầu</button><button aria-pressed="false">B mất khoản lãi một lần</button><button aria-pressed="false">Hai P/E bằng nhau</button></div>
+<div class="pair">
+<div class="stock"><b>Cổ phiếu A</b><label for="pa">Giá (đồng/CP)</label><input id="pa" type="text" inputmode="decimal" value="10.000"><label for="ea">EPS (đồng/CP)</label><input id="ea" type="text" inputmode="text" value="500"><output id="oa" aria-label="P/E của A">20×</output><div class="track"><div id="ba" style="width:100%"></div></div></div>
+<div class="stock"><b>Cổ phiếu B</b><label for="pb">Giá (đồng/CP)</label><input id="pb" type="text" inputmode="decimal" value="100.000"><label for="eb">EPS (đồng/CP)</label><input id="eb" type="text" inputmode="text" value="10.000"><output id="ob" aria-label="P/E của B">10×</output><div class="track"><div id="bb" style="width:50%"></div></div></div></div>
+<div class="insight" role="status" aria-live="polite"><b id="verdict">B có P/E thấp hơn A.</b><p id="why">Mỗi đồng lợi nhuận của B đang được định giá bằng một nửa của A.</p></div>
+<small>Thanh dài hơn biểu thị P/E cao hơn. Dùng dấu chấm để tách hàng nghìn và dấu phẩy cho phần thập phân. Ví dụ, nhập 10.000 cho mười nghìn đồng.</small>
+<details><summary>Tìm giá và EPS ở đâu?</summary><p>Lấy giá đóng cửa cùng ngày từ bảng giá. Nếu đơn vị hiển thị là nghìn đồng, hãy nhân số đó với 1.000 trước khi nhập. Tìm EPS cơ bản 12 tháng gần nhất trong dữ liệu doanh nghiệp, thường có nhãn EPS (TTM). Đối chiếu với thuyết minh “Lãi trên cổ phiếu” trong báo cáo tài chính hợp nhất.</p><p>Dùng cùng loại EPS và cùng kỳ cho cả hai mã. Khi có chia tách hoặc cổ phiếu thưởng, kiểm tra giá và EPS đã được điều chỉnh về cùng cơ sở. Nếu chỉ có EPS một quý, chưa đủ dữ liệu cho phép tính trong bài.</p></details>
+<div class="flex"><button class="solid" id="save">Tải bảng so sánh CSV ↓</button><button id="reset">Đặt lại ví dụ</button></div><small id="saved" role="status">Phép tính chạy trên thiết bị của bạn. Bạn có thể mở tệp bằng Excel.</small>
+<noscript>Hãy mở tệp trong trình duyệt có bật JavaScript để dùng máy tính.</noscript>
+</section>
+<article><section><div class="tag">03 &nbsp; / &nbsp; Đọc sau con số</div><h2>Nếu B vừa bán một nhà kho thì sao?</h2>
+<p>Giả sử trong 10.000 đồng EPS của B có 6.000 đồng đến từ lãi sau thuế khi bán nhà kho. Nhà kho đã bán rồi. Liệu năm sau B có một khoản tương tự?</p>
+<p>Thử loại riêng phần lãi này, giữ nguyên các yếu tố khác. EPS còn 4.000 đồng. Ở mức giá 100.000 đồng, <strong>P/E điều chỉnh của B là 25 lần</strong>, cao hơn mức 20 lần của A. Ta giả định A không có khoản bất thường tương tự.</p>
+<blockquote>Giá trên bảng điện chưa đổi một đồng. Chỉ cần xem lại nguồn gốc lợi nhuận, thứ tự so sánh đã đảo chiều.</blockquote>
+<p>Con số 25 lần là một kịch bản phân tích. P/E dựa trên EPS đã báo cáo của B vẫn là 10 lần. Muốn biết nên dùng kịch bản nào, tôi sẽ đọc thuyết minh thu nhập khác, xem khoản lãi đó có lặp lại và kiểm tra phần thực sự thuộc về cổ đông phổ thông.</p>
+<div class="question"><strong>Thử tìm điểm đổi chiều.</strong> Khi P/E của A là 20 lần và giá B vẫn là 100.000 đồng, B cần EPS bao nhiêu để hai bên ngang nhau? <a href="#may-tinh" id="equal">Thử trên máy tính ↑</a></div></section>
+<section><div class="tag">04 &nbsp; / &nbsp; Mang về bảng giá</div><h2>Ba câu hỏi trước khi gọi một cổ phiếu là rẻ</h2>
+<ol><li><strong>Lợi nhuận đến từ đâu?</strong> Tách hoạt động chính khỏi khoản thu bất thường và kiểm tra doanh nghiệp đang ở đâu trong chu kỳ.</li>
+<li><strong>Hai doanh nghiệp có đáng để so cùng nhau?</strong> Đối chiếu tốc độ tăng trưởng, nợ vay và rủi ro. Khác biệt ở những yếu tố này có thể khiến thị trường chấp nhận các mức P/E khác nhau.</li>
+<li><strong>Điều gì có thể làm kết luận đổi chiều?</strong> Ghi lại mức EPS khiến hai P/E ngang nhau, rồi đối chiếu với báo cáo kỳ tới.</li></ol>
+<div class="takeaway" role="region" aria-labelledby="takeaway-title">
+<div class="tag">Stock Lab 01 &nbsp; / &nbsp; Điều cần nhớ</div>
+<h2 id="takeaway-title">10.000 đồng một cổ phiếu chưa chắc đã rẻ.</h2>
+<p>Cùng một triệu đồng, bạn mua được nhiều cổ phiếu A hơn. Nhưng tính theo lợi nhuận 12 tháng qua, mỗi đồng lãi của A có giá <strong>20 đồng</strong>, còn mỗi đồng lãi của B chỉ có giá <strong>10 đồng</strong>.</p>
+<p>Nếu loại khoản lãi bán nhà kho, P/E của B tăng từ <strong>10 lên 25 lần</strong>, vượt mức 20 lần của A. Giá cổ phiếu vẫn vậy. Điều thay đổi là phần lợi nhuận ta dùng để so sánh.</p>
+<blockquote>Tôi đang trả bao nhiêu cho một đồng lợi nhuận? Sang năm, doanh nghiệp có thể kiếm lại đồng lãi ấy không?</blockquote>
+</div>
+<p class="ui"><a href="https://kimyen2311.github.io/pb-ngan-hang.html">Đọc tiếp · Cùng là ngân hàng, vì sao P/B lại khác nhau? →</a></p></section>
+<aside class="ui"><strong>Phương pháp và nguồn đọc thêm</strong><p><a href="https://www.fidelity.com/learning-center/trading-investing/pe-ratio">Fidelity · Cách đọc P/E</a> &nbsp; / &nbsp; <a href="https://international.schwab.com/node/14456">Charles Schwab · P/E và lợi nhuận bất thường</a> &nbsp; / &nbsp; <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share.html/">IFRS Foundation · IAS 33 về EPS</a></p>
+<small>A và B là doanh nghiệp giả định. Các phép tính minh họa mục đích học tập, không phải khuyến nghị mua bán. P/E thấp không bảo đảm lợi nhuận và không cho biết số năm thực tế để thu hồi vốn.</small></aside></article></main>
+<footer><div class="wrap"><div class="tag">Kimsight &nbsp; / &nbsp; Kim Yến</div><h2>Bạn đang mắc ở dòng nào trong báo cáo?</h2><p>Gửi tôi tên chỉ tiêu và kỳ báo cáo bạn đang đọc. Tôi sẽ dùng những câu hỏi thường gặp để chọn chủ đề cho Stock Lab tiếp theo. Bạn không cần gửi số tiền hay ảnh tài khoản.</p><div class="links"><a class="btn" href="mailto:lethikimyen2311@gmail.com?subject=Kimsight%20Stock%20Lab%2001%20-%20Cau%20hoi%20ve%20EPS">Gửi câu hỏi cho Kim Yến ↗</a><a href="https://zalo.me/g/3fngeyko3xstkgduoqup">Nhận bản tin thị trường qua Zalo ↗</a></div></div></footer>
+<script>
+const $=s=>document.getElementById(s),fields=['pa','ea','pb','eb'].map($),modes=[...document.querySelectorAll('.presets button')],answers=[...document.querySelectorAll('.options button')];
+const mark=(buttons,i)=>buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+answers.forEach((b,i)=>b.onclick=()=>{mark(answers,i);$('reply').textContent=['A có giá mua một cổ phiếu thấp hơn. Ta còn cần biết lợi nhuận trên mỗi cổ phiếu.','B có thể rẻ hơn theo P/E, nhưng mức giá 100.000 đồng chưa đủ để kết luận.','Đúng rồi. Hãy mở thêm một dòng trong báo cáo tài chính, đó là lãi trên mỗi cổ phiếu.'][i]});
+function parse(s){
+ s=s.trim().replace(/^−/,'-');
+ if(!/^-?(?:\d{1,10}|\d{1,3}(?:\.\d{3}){1,3})(?:,\d{1,4})?$/.test(s))return NaN;
+ let n=Number(s.replaceAll('.','').replace(',','.'));return Math.abs(n)<=1e9?n:NaN
+}
+const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2}),disp=n=>n>0&&n<.01?'<0,01':fmt(n);
+let mode=0;
+function refresh(){
+ const nums=fields.map(e=>parse(e.value)),[p,a,q,b]=nums;
+ const bad=nums.map((n,i)=>!Number.isFinite(n)||(!(i%2)&&n<=0));
+ fields.forEach((e,i)=>e.setAttribute('aria-invalid',bad[i]?'true':'false'));
+ const ratios=[bad[0]||bad[1]||a<=0?null:p/a,bad[2]||bad[3]||b<=0?null:q/b];
+ const valid=ratios.every(v=>v!==null);
+ ratios.forEach((v,i)=>{let k=i?'b':'a';$('o'+k).textContent=v===null?'—':disp(v)+'×';$('b'+k).style.width=valid?100*v/Math.max(...ratios)+'%':'0%'});
+ let headline,why;
+ if(bad.some(Boolean)){let i=bad.indexOf(true);headline='Kiểm tra '+['giá A','EPS của A','giá B','EPS của B'][i]+'.';why='Giá phải lớn hơn 0. Nhập tối đa 1 tỷ đồng và 4 chữ số thập phân. Ví dụ 10.000 hoặc 500,25.'}
+ else if(!valid){headline='Chưa thể so sánh hai P/E.';why=[a,b].map((v,i)=>v>0?'':(i?'B':'A')+(v===0?' có EPS bằng 0 nên không thể chia.':' có EPS âm nên P/E không hữu ích để xếp hạng rẻ hay đắt.')).filter(Boolean).join(' ')}
+ else{
+ const [x,y]=ratios,eq=Math.abs(x-y)<1e-12*Math.max(x,y);
+ headline=eq?'Hai cổ phiếu có cùng P/E.':(x<y?'A có P/E thấp hơn B.':'B có P/E thấp hơn A.');
+ why=mode===1?'Đã loại 6.000 đồng lãi một lần trên mỗi cổ phiếu B. Đây là P/E điều chỉnh trong ví dụ.':eq?'Mỗi đồng lợi nhuận đang được định giá như nhau. Tăng trưởng và rủi ro vẫn có thể khác nhau.':'Với P/E của A và giá B hiện tại, hai P/E sẽ bằng nhau khi EPS của B đạt khoảng '+disp(q/x)+' đồng.';
+ if(!eq&&disp(x)===disp(y))why+=' Kết quả hiển thị được làm tròn. Thứ tự dựa trên số chưa làm tròn.';
+ }
+ $('verdict').textContent=headline;$('why').textContent=why;$('save').disabled=bad.some(Boolean);
+ $('saved').textContent='Phép tính chạy trên thiết bị của bạn. Bạn có thể mở tệp bằng Excel.';
+ return {nums,ratios,headline}
+}
+function preset(i){mode=i;mark(modes,i);fields.forEach((e,j)=>e.value=['10.000','500','100.000',['10.000','4.000','5.000'][i]][j]);refresh()}
+modes.forEach((e,i)=>e.onclick=()=>preset(i));$('reset').onclick=()=>preset(0);$('equal').onclick=()=>preset(2);
+fields.forEach(e=>{e.oninput=()=>{mode=-1;mark(modes,-1);refresh()};e.onfocus=()=>e.select()});
+$('save').onclick=()=>{
+ let {nums,ratios,headline}=refresh();if($('save').disabled)return;
+ const rows=[['Cổ phiếu','Giá (đồng/CP)','EPS (đồng/CP)','P/E (lần)','Cơ sở'],...ratios.map((r,i)=>[i?'B':'A',nums[2*i],nums[2*i+1],r===null?'N/A':Number(r.toPrecision(10)),mode===-1?'Tự nhập':mode===1&&i?'Điều chỉnh loại lãi một lần':'Giả định 12 tháng']),['Kết quả',headline],['Kimsight Stock Lab 01','Chỉ dùng để học tập']];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='Kimsight-So-sanh-PE.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('saved').textContent='Đã tạo tệp Kimsight-So-sanh-PE.csv từ số liệu hiện tại.'
+};refresh();
+</script><script src="contact.js?v=header23" defer></script><script src="analytics.js?v=header23" defer></script></body></html>
+
