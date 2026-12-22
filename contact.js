@@ -37,6 +37,11 @@
   summary:after{transition:transform .24s}
   details[open] summary:after{content:'+';transform:rotate(45deg)}
   .body{padding:0 16px 14px}
+  .zalo{margin:0 0 14px;padding:12px;background:#edf4ff;border-radius:14px;color:#12345c}
+  .zalo p{font-size:13px;margin:2px 0 9px}
+  .zalo a.join{background:#075ac7;color:#fff;border-radius:9px;text-align:center;text-decoration:none;padding:10px 4px}
+  .zalo button{width:100%;font-size:13px;padding:10px 0 2px;text-decoration:underline;text-underline-offset:3px}
+  .zalo [hidden]{display:none}
   @media(prefers-reduced-motion:no-preference){
   @keyframes ring{0%,25%{opacity:.8;transform:scale(.94)}85%,100%{opacity:0;transform:scale(1.38)}}
   @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
@@ -58,6 +63,13 @@
   <section id="panel" hidden lang="vi" aria-label="Liên hệ">
   <header>Liên hệ<button aria-label="Đóng liên hệ">${close}</button></header>
   <details><summary>${icon('M3 21h18M5 17v-4h3v4M11 17V9h3v8M17 17V4h3v13')}Mở tài khoản chứng khoán</summary><div class="body">
+  <div class="zalo">
+    <strong>Nhận tin tức thị trường</strong>
+    <p>ROOM2_LA BÀN ĐẦU TƯ</p>
+    <a class="join" href="https://zalo.me/g/3fngeyko3xstkgduoqup" target="_blank" rel="noopener noreferrer">Tham gia nhóm Zalo ↗</a>
+    <button type="button" aria-expanded="false" aria-controls="zalo-qr">Xem mã QR nhóm Zalo</button>
+    <div hidden id="zalo-qr"><p style="margin:10px 0 0">Quét mã bằng Zalo. Nếu đang dùng điện thoại, tải ảnh rồi chọn ảnh trong trình quét QR của Zalo.</p><a href="zalo-group.jpg" target="_blank" rel="noopener"><img loading="lazy" src="zalo-group.jpg" alt="QR nhóm Zalo ROOM2_LA BÀN ĐẦU TƯ"></a><a href="zalo-group.jpg" download>Tải mã QR nhóm Zalo</a></div>
+  </div>
   <p>Mã môi giới KB · <strong>0101001428</strong><br>Lê Thị Kim Yến</p>
   <div class="methods"><a href="https://qrbr.kbsec.com.vn/?custId=0101001428&amp;sign=c11c847b-04e5-4a58-a2cd-7246e2a32572" rel="sponsored noopener" target="_blank">Mở trên mobile</a><a href="https://kbopen.kbsec.com.vn?custid=0101001428" rel="sponsored noopener" target="_blank">Mở trên web</a></div>
   <a href="kb-code.jpg" target="_blank" rel="noopener" aria-label="Xem mã QR môi giới KB cỡ lớn"><img loading="lazy" src="kb-code.jpg" alt="QR môi giới KB của Lê Thị Kim Yến, mã 0101001428"></a><a href="tel:0346705909">Gọi hỗ trợ · 0346 705 909</a></div></details>
@@ -71,6 +83,15 @@
   </section>`;
   const trigger=root.querySelector('#trigger'), panel=root.querySelector('#panel');
   const groups=[...root.querySelectorAll('details')];
+  const toggleQR=root.querySelector('.zalo button'),qr=root.querySelector('#zalo-qr');
+  function showQR(open){
+    qr.hidden=!open;
+    toggleQR.setAttribute('aria-expanded',String(open));
+    toggleQR.textContent=open?'Ẩn mã QR nhóm Zalo':'Xem mã QR nhóm Zalo';
+    if(open)panel.scrollTop=0;
+  }
+  toggleQR.onclick=()=>showQR(qr.hidden);
+  groups[0].addEventListener('toggle',()=>{if(!groups[0].open)showQR(false)});
   function show(open,focus=false){
     panel.hidden=!open;
     root.querySelector('#shade').hidden=!open;

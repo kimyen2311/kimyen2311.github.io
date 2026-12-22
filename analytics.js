@@ -27,12 +27,13 @@
   const track=(name,params={})=>{if(choice==='yes')gtag('event',name,params)};
   document.addEventListener('click',e=>{
    const el=e.composedPath().find(n=>n.matches?.('button,a,summary'));if(!el)return;
+   if(el.getAttribute('aria-controls')==='zalo-qr'&&el.getAttribute('aria-expanded')==='false')track('zalo_qr_view');
    if(el.id==='trigger'&&el.getAttribute('aria-expanded')==='false')track('contact_open');
    if(el.tagName==='SUMMARY'&&el.getRootNode().host){const n=[...el.getRootNode().querySelectorAll('summary')].indexOf(el);if(!el.parentElement.open)track(['kb_open','support_open','hiring_open'][n]);}
    if(el.closest('#tabs'))track('stock_lab_view',{metric_name:el.textContent});
    if(el.matches('.post'))track('article_open');
    const target=el.getAttribute('href')||'';
-   const action=[['https://qrbr.kbsec.com.vn/','kb_mobile'],['https://kbopen.kbsec.com.vn','kb_web'],['mailto:','contact_email'],['tel:','contact_phone'],['portfolio.html','portfolio_view'],['hose.csv','data_download'],['https://substack.com/','substack_visit']];
+   const action=[['https://zalo.me/g/','zalo_group_click'],['https://qrbr.kbsec.com.vn/','kb_mobile'],['https://kbopen.kbsec.com.vn','kb_web'],['mailto:','contact_email'],['tel:','contact_phone'],['portfolio.html','portfolio_view'],['hose.csv','data_download'],['https://substack.com/','substack_visit']];
    const matched=action.find(a=>target.startsWith(a[0]));if(matched)track(matched[1]);
   },true);
   let read=false;window.addEventListener('scroll',()=>{if(!read&&scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight*.9){read=true;track('scroll_90')}},{passive:true});
