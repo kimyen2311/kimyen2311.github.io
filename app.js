@@ -15,7 +15,8 @@ const posts=[
  'Cộng giá trị ròng theo ngày','Ngày 14/12 ghi nhận −399,18 tỷ đồng, tiếp theo là +122,90, −588,69, −746,71 và +107,91 tỷ đồng. Hai phiên dương cộng lại đạt 230,81 tỷ đồng, trong khi ba phiên âm có tổng giá trị bán ròng 1.734,58 tỷ đồng.',
  'Nhìn lại cả tuần','Khối ngoại bán ròng 1.503,77 tỷ đồng trong tuần. Riêng ngày 17/12, mức bán ròng đã lớn hơn tổng mua ròng của cả hai phiên dương. Vì vậy mình luôn ghi cả số phiên và tổng giá trị khi mô tả dòng vốn. Bộ số liệu này chưa cho biết dòng vốn tập trung ở mã nào.']
 ];
-const link=p=>p[0]==='mindset'?'mindset.html':'#'+p[0];
+const paths={"mindset":"mindset.html","brief":"vn-index-21-12-2026.html","pb":"pb-ngan-hang.html","week":"khoi-ngoai-14-18-12-2026.html"};
+const link=p=>paths[p[0]];
 function render(){
  const all=!$('#filters').hidden;
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
@@ -26,6 +27,7 @@ $('#browse').onclick=()=>{$('#filters').hidden=!$('#filters').hidden;$('#browse'
 $('#category').onchange=$('#search').oninput=render;render();
 const dlg=$('#reader');
 function route(){
+ if(location.hash==='#may-tinh'){const box=$('#calc').closest('details');box.open=true;box.scrollIntoView()}
  const id=location.hash.slice(1)||'home';
  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  const p=posts.find(x=>x[0]===id&&id!=='mindset');
