@@ -1,7 +1,7 @@
 (() => {
   const host = document.createElement('aside');
   host.setAttribute('aria-label','Liên hệ với Kim Yến');
-  host.style.cssText='position:fixed;inset:auto auto max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));z-index:1000;width:50px;height:50px;margin:0;padding:0';
+  host.style.cssText='position:fixed;left:max(16px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(18px,env(safe-area-inset-bottom));top:auto;z-index:1000;width:50px;height:50px;margin:0;padding:0';
   document.body.append(host);
   const root = host.attachShadow({mode:'open'});
   const icon = d => '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
@@ -22,9 +22,39 @@
   .body{padding:0 2px 14px;font-size:14px;color:#46576a}a{display:block;color:#143d5c;font-weight:550;padding:8px 0;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
   img{display:block;width:100%;max-height:42dvh;object-fit:contain}p{margin:0 0 6px}
   .methods{display:flex;gap:8px;margin-top:10px}.methods a{flex:1;text-decoration:none;text-align:center;background:#102c45;color:white;border-radius:7px;font-size:14px;padding:11px 4px}.methods a+a{background:#f5e7ca;color:#102c45}
-  @media print{:host{display:none}}
+    #shade{position:fixed;inset:0;background:#0d243b42;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #trigger{position:relative;isolation:isolate}
+  #trigger[aria-expanded=true]{background:#efce94;color:#102c45}
+  #trigger[aria-expanded=false]:before{content:"";position:absolute;inset:-4px;border:1px solid #bc944f;border-radius:50%;pointer-events:none}
+  #trigger[aria-expanded=false]:after{content:"Liên hệ";position:absolute;left:62px;white-space:nowrap;border-radius:28px;padding:8px 16px;background:#fffefa;color:#102c45;font:600 14px/1.4 Arial,sans-serif;box-shadow:0 3px 15px #102c4526;opacity:0;pointer-events:none}
+  #trigger[aria-expanded=false]:is(:hover,:focus-visible):after{opacity:1}
+  #panel{background:transparent;padding:4px 2px;box-shadow:none;border:0;scrollbar-width:thin}
+  header{display:none}
+  details{background:#fffefa;border:1px solid #ede4d3;border-radius:24px;margin-top:9px;overflow:hidden;transition:background .2s}
+  details:hover{background:#fff9ec}
+  summary{padding:12px 16px;min-height:50px}
+  summary:focus-visible{outline-offset:-4px;border-radius:24px}
+  summary:after{transition:transform .24s}
+  details[open] summary:after{content:'+';transform:rotate(45deg)}
+  .body{padding:0 16px 14px}
+  @media(prefers-reduced-motion:no-preference){
+  @keyframes ring{0%,25%{opacity:.8;transform:scale(.94)}85%,100%{opacity:0;transform:scale(1.38)}}
+  @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes veil{from{opacity:0}to{opacity:1}}
+  @keyframes pivot{from{transform:rotate(-70deg) scale(.65)}to{transform:none}}
+  #trigger[aria-expanded=false]:before{animation:ring 2.9s ease-out infinite}
+  #trigger svg{animation:pivot .32s ease-out}
+  #trigger:after{transition:opacity .22s}
+  #shade:not([hidden]){animation:veil .25s ease-out}
+  #panel:not([hidden]) details{transform-origin:left bottom;animation:enter .32s ease-out both}
+  #panel:not([hidden]) details:first-of-type{animation-delay:.10s}
+  #panel:not([hidden]) details:nth-of-type(2){animation-delay:.05s}
+  details[open] .body{animation:veil .26s ease-out}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{:host{display:none}}
   </style>
-  <button aria-controls="panel" aria-expanded="false" title="Liên hệ" aria-label="Liên hệ" id="trigger">${chat}</button>
+  <div hidden id="shade" aria-hidden="true"></div><button aria-controls="panel" aria-expanded="false" title="Liên hệ" aria-label="Liên hệ" id="trigger">${chat}</button>
   <section id="panel" hidden lang="vi" aria-label="Liên hệ">
   <header>Liên hệ<button aria-label="Đóng liên hệ">${close}</button></header>
   <details><summary>${icon('M3 21h18M5 17v-4h3v4M11 17V9h3v8M17 17V4h3v13')}Mở tài khoản chứng khoán</summary><div class="body">
@@ -43,6 +73,7 @@
   const groups=[...root.querySelectorAll('details')];
   function show(open,focus=false){
     panel.hidden=!open;
+    root.querySelector('#shade').hidden=!open;
     trigger.setAttribute('aria-expanded',String(open));
     trigger.innerHTML=open?close:chat;
     trigger.title=open?'Đóng liên hệ':'Liên hệ';
@@ -50,9 +81,11 @@
     if(!open)groups.forEach(g=>g.open=false);
     if(focus)(open?panel.querySelector('summary'):trigger).focus({preventScroll:true});
   }
+  root.querySelector('#shade').onclick=()=>show(false,true);
+  root.addEventListener('focusout',()=>queueMicrotask(()=>{if(!panel.hidden&&!root.activeElement)show(false)}));
   trigger.onclick=()=>show(panel.hidden,true);
   panel.querySelector('button').onclick=()=>show(false,true);
-  groups.forEach(g=>g.ontoggle=()=>{if(g.open){groups.forEach(other=>{if(other!==g)other.open=false});panel.scrollTop=Math.max(0,g.offsetTop-10)}});
+  groups.forEach(g=>g.ontoggle=()=>{if(g.open){groups.forEach(other=>{if(other!==g)other.open=false});panel.scrollTop=g.offsetTop+g.offsetHeight>panel.clientHeight?Math.max(0,g.offsetTop-10):0}});
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!e.composedPath().includes(host))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)show(false,true)});
   const linked=()=>{if(location.hash==='#contact'){show(true,true);history.replaceState(null,'',location.pathname+location.search)}};
