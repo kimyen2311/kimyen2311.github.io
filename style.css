@@ -21,3 +21,7 @@
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.post:hover img{transform:none}}
 @media(forced-colors:active){.copy h1 span{color:CanvasText}}
+#about .portrait{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;clip-path:inset(0 round 110px 110px 10px 10px)}
+#about .portrait-frame{width:min(100%,370px);aspect-ratio:4/5;overflow:hidden;border-radius:140px 140px 10px 10px;justify-self:center;position:relative}
+#about .portrait-frame .portrait{position:absolute;width:176%;max-width:none;height:auto;aspect-ratio:auto;top:-34%;left:-40%;border-radius:0;clip-path:none}
+@media(max-width:740px){#about .portrait-frame{width:min(100%,285px)}}

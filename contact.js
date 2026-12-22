@@ -1,7 +1,7 @@
 (() => {
   const host = document.createElement('aside');
   host.setAttribute('aria-label','Liên hệ với Kim Yến');
-  host.style.cssText='position:fixed;left:max(16px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(18px,env(safe-area-inset-bottom));top:auto;z-index:1000;width:50px;height:50px;margin:0;padding:0';
+  host.style.cssText='position:fixed;right:max(16px,env(safe-area-inset-right))!important;left:auto!important;bottom:max(18px,env(safe-area-inset-bottom));top:auto;z-index:1000;width:50px;height:50px;margin:0;padding:0';
   document.body.append(host);
   const root = host.attachShadow({mode:'open'});
   const icon = d => '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
@@ -13,7 +13,7 @@
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #bf9041;outline-offset:2px}
   #trigger{height:50px;width:50px;border-radius:50%;background:#102c45;color:#ffe1a4;box-shadow:0 4px 16px #071d3536;border:1px solid #e4c48d;transition:background .2s}
   #trigger:hover{background:#24516e}
-  #panel{position:absolute;bottom:62px;left:0;width:min(340px,calc(100vw - 40px));max-height:calc(100dvh - 112px);overflow:auto;background:#fffefa;color:#102c45;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;border:1px solid #ded8c9;border-radius:17px;box-shadow:0 12px 44px #112e4630;padding:8px 16px 12px}
+  #panel{position:absolute;bottom:62px;right:0;width:min(340px,calc(100vw - 40px));max-height:calc(100dvh - 112px);overflow:auto;background:#fffefa;color:#102c45;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;border:1px solid #ded8c9;border-radius:17px;box-shadow:0 12px 44px #112e4630;padding:8px 16px 12px}
   header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px;font:24px Georgia,serif}
   header button{width:34px;height:34px}
   details{border-top:1px solid #e9e3d7}summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:15px 0;font-weight:550;list-style:none;font-size:15px}
@@ -26,7 +26,7 @@
   #trigger{position:relative;isolation:isolate}
   #trigger[aria-expanded=true]{background:#efce94;color:#102c45}
   #trigger[aria-expanded=false]:before{content:"";position:absolute;inset:-4px;border:1px solid #bc944f;border-radius:50%;pointer-events:none}
-  #trigger[aria-expanded=false]:after{content:"Liên hệ";position:absolute;left:62px;white-space:nowrap;border-radius:28px;padding:8px 16px;background:#fffefa;color:#102c45;font:600 14px/1.4 Arial,sans-serif;box-shadow:0 3px 15px #102c4526;opacity:0;pointer-events:none}
+  #trigger[aria-expanded=false]:after{content:"Liên hệ";position:absolute;right:62px;white-space:nowrap;border-radius:28px;padding:8px 16px;background:#fffefa;color:#102c45;font:600 14px/1.4 Arial,sans-serif;box-shadow:0 3px 15px #102c4526;opacity:0;pointer-events:none}
   #trigger[aria-expanded=false]:is(:hover,:focus-visible):after{opacity:1}
   #panel{background:transparent;padding:4px 2px;box-shadow:none;border:0;scrollbar-width:thin}
   header{display:none}
@@ -46,7 +46,7 @@
   #trigger svg{animation:pivot .32s ease-out}
   #trigger:after{transition:opacity .22s}
   #shade:not([hidden]){animation:veil .25s ease-out}
-  #panel:not([hidden]) details{transform-origin:left bottom;animation:enter .32s ease-out both}
+  #panel:not([hidden]) details{transform-origin:right bottom;animation:enter .32s ease-out both}
   #panel:not([hidden]) details:first-of-type{animation-delay:.10s}
   #panel:not([hidden]) details:nth-of-type(2){animation-delay:.05s}
   details[open] .body{animation:veil .26s ease-out}
