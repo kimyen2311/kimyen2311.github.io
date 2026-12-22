@@ -1,6 +1,7 @@
 const data=[["2026-12-09",1671.98,10646.93,405.38],["2026-12-10",1672.03,7005.48,-59.98],["2026-12-11",1660.1,7953.49,-734.7],["2026-12-14",1662.02,7799.71,-399.18],["2026-12-15",1659.18,7549.99,122.9],["2026-12-16",1657.6,8093.16,-588.69],["2026-12-17",1648.63,7268.51,-746.71],["2026-12-18",1643.33,9424.43,107.91],["2026-12-21",1618.66,9568.03,-765.09]];
 const $=s=>document.querySelector(s);
 const posts=[
+ ['mindset02','Mindset','Lỗ 20%, tăng lại 20% đã hòa vốn chưa?','mindset02','23.12.2026','nhật ký quyết định đầu tư'],
  ['brief','Market Brief','VN-Index mất gần 25 điểm, thanh khoản kể câu chuyện gì?','market','21.12.2026',
  'Phiên 21/12 khép lại ở 1.618,66 điểm, giảm 24,67 điểm so với phiên 18/12. Trong khi đó, giá trị khớp lệnh HOSE tăng từ 9.424,43 lên 9.568,03 tỷ đồng. Điều khiến mình chú ý là khoảng cách giữa hai con số về thanh khoản.',
  'Khớp lệnh và thỏa thuận','Tổng giao dịch ngày 21/12 đạt 14.722,36 tỷ đồng. Trong đó, 5.154,33 tỷ đồng đến từ giao dịch thỏa thuận, tương đương khoảng 35%. Nếu lấy tổng giao dịch hôm nay so với khớp lệnh phiên trước, mức tăng trông rất lớn. Khi so cùng loại giao dịch, khớp lệnh chỉ tăng 1,52%.',
@@ -15,7 +16,7 @@ const posts=[
  'Cộng giá trị ròng theo ngày','Ngày 14/12 ghi nhận −399,18 tỷ đồng, tiếp theo là +122,90, −588,69, −746,71 và +107,91 tỷ đồng. Hai phiên dương cộng lại đạt 230,81 tỷ đồng, trong khi ba phiên âm có tổng giá trị bán ròng 1.734,58 tỷ đồng.',
  'Nhìn lại cả tuần','Khối ngoại bán ròng 1.503,77 tỷ đồng trong tuần. Riêng ngày 17/12, mức bán ròng đã lớn hơn tổng mua ròng của cả hai phiên dương. Vì vậy mình luôn ghi cả số phiên và tổng giá trị khi mô tả dòng vốn. Bộ số liệu này chưa cho biết dòng vốn tập trung ở mã nào.']
 ];
-const paths={"mindset":"mindset.html","brief":"vn-index-21-12-2026.html","pb":"pb-ngan-hang.html","week":"khoi-ngoai-14-18-12-2026.html"};
+const paths={"mindset02":"lo-20-tang-20-hoa-von.html","mindset":"mindset.html","brief":"vn-index-21-12-2026.html","pb":"pb-ngan-hang.html","week":"khoi-ngoai-14-18-12-2026.html"};
 const link=p=>paths[p[0]];
 function render(){
  const all=!$('#filters').hidden;
@@ -30,6 +31,7 @@ function route(){
  if(location.hash==='#may-tinh'){const box=$('#calc').closest('details');box.open=true;box.scrollIntoView()}
  const id=location.hash.slice(1)||'home';
  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+ if(id==='mindset02'){location.replace(paths.mindset02);return}
  const p=posts.find(x=>x[0]===id&&id!=='mindset');
  if(!p){if(dlg.open)dlg.close();return}
  $('article').innerHTML=`<div class="tag">${p[1]} · ${p[4]}</div><h2>${p[2]}</h2>`+p.slice(5).map((v,i)=>i%2?'<h3>'+v+'</h3>':'<p>'+v+'</p>').join('')+(id==='pb'?'<a href="#projects" id="try">Thử tính P/B với số liệu của bạn</a>':'<p>Nguồn dữ liệu · BrokerDesk, HOSE, tháng 12/2026.</p><a href="#lab">Xem dữ liệu trong Stock Lab</a>')+'<p><a href="#contact">Trao đổi với Kim Yến</a></p>';
