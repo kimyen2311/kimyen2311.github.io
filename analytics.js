@@ -28,8 +28,9 @@
   document.addEventListener('click',e=>{
    const el=e.composedPath().find(n=>n.matches?.('button,a,summary'));if(!el)return;
    if(el.getAttribute('aria-controls')==='zalo-qr'&&el.getAttribute('aria-expanded')==='false')track('zalo_qr_view');
+   if(el.id==='ky-account')track('kb_open');
    if(el.id==='trigger'&&el.getAttribute('aria-expanded')==='false')track('contact_open');
-   if(el.tagName==='SUMMARY'&&el.getRootNode().host){const n=[...el.getRootNode().querySelectorAll('summary')].indexOf(el);if(!el.parentElement.open)track(['kb_open','support_open','hiring_open'][n]);}
+   if(el.tagName==='SUMMARY'&&el.getRootNode().host){const n=[...el.getRootNode().querySelectorAll('summary')].indexOf(el);if(!el.parentElement.open)track(['support_open','hiring_open'][n]);}
    if(el.closest('#tabs'))track('stock_lab_view',{metric_name:el.textContent});
    if(el.matches('.post'))track('article_open');
    const target=el.getAttribute('href')||'';
