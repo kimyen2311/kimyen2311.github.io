@@ -67,7 +67,7 @@
   </div></details>
   <details><summary>${icon('M3 7h18v13H3ZM8 7V4h8v3M3 12q9 4 18 0M12 13v3')}Tuyển dụng và hợp tác</summary><div class="body">
   <p>Mình sẵn sàng trao đổi về cơ hội nghề nghiệp và dự án phân tích tài chính.</p>
-  <a href="portfolio.html">Xem hồ sơ tiếng Anh</a><a href="mailto:lethikimyen2311@gmail.com">lethikimyen2311@gmail.com</a></div></details>
+  <a href="mailto:lethikimyen2311@gmail.com">lethikimyen2311@gmail.com</a><a href="tel:0346705909">Gọi Kim Yến · 0346 705 909</a><a href="portfolio.html">Xem hồ sơ tiếng Anh</a></div></details>
   </section>`;
   const trigger=root.querySelector('#trigger'), panel=root.querySelector('#panel');
   const groups=[...root.querySelectorAll('details')];
@@ -82,12 +82,21 @@
     if(focus)(open?panel.querySelector('summary'):trigger).focus({preventScroll:true});
   }
   root.querySelector('#shade').onclick=()=>show(false,true);
-  root.addEventListener('focusout',()=>queueMicrotask(()=>{if(!panel.hidden&&!root.activeElement)show(false)}));
+  // Focus is transiently empty between controls inside the same shadow root.
+  document.addEventListener('focusin',e=>{
+    if(!panel.hidden&&!e.composedPath().includes(host))show(false);
+  });
   trigger.onclick=()=>show(panel.hidden,true);
   panel.querySelector('button').onclick=()=>show(false,true);
   groups.forEach(g=>g.ontoggle=()=>{if(g.open){groups.forEach(other=>{if(other!==g)other.open=false});panel.scrollTop=g.offsetTop+g.offsetHeight>panel.clientHeight?Math.max(0,g.offsetTop-10):0}});
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!e.composedPath().includes(host))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)show(false,true)});
-  const linked=()=>{if(location.hash==='#contact'){show(true,true);history.replaceState(null,'',location.pathname+location.search)}};
+  const linked=()=>{
+    const index=['#contact','#ung-ho','#hop-tac'].indexOf(location.hash);
+    if(index<0)return;
+    show(true,true);
+    if(index){groups[index].open=true;groups[index].querySelector('summary').focus({preventScroll:true})}
+    history.replaceState(null,'',location.pathname+location.search);
+  };
   window.addEventListener('hashchange',linked);linked();
 })();
